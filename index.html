@@ -348,7 +348,7 @@
     }
 
     // Alert helper
-    function showAlert(msg, type = 'info') {
+    function showAlert(msg, type = 'info', persistent = false) {
       const alertBox = document.getElementById('statusAlert');
       const alertText = document.getElementById('statusAlertText');
       alertBox.classList.remove('hidden', 'bg-blue-100', 'text-blue-800', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-800', 'bg-rose-100', 'text-rose-800');
@@ -358,7 +358,16 @@
       else alertBox.classList.add('bg-blue-100', 'text-blue-800');
 
       alertText.textContent = msg;
-      setTimeout(() => { hideStatusAlert(); }, 4000);
+
+      // Clear existing timeout if any
+      if (window.alertTimeout) {
+        clearTimeout(window.alertTimeout);
+      }
+
+      // persistent 옵션이 true이거나 success가 아닌 경우(미연동/에러)는 지속적으로 노출
+      if (!persistent && type === 'success') {
+        window.alertTimeout = setTimeout(() => { hideStatusAlert(); }, 4000);
+      }
     }
 
     function hideStatusAlert() {
@@ -413,7 +422,7 @@
     // Fetch Tasks from GAS or Fallback
     async function fetchTasks() {
       if (!gasWebUrl) {
-        showAlert('GAS URL이 등록되지 않아 샘플 데이터 모드로 동작합니다.', 'info');
+        showAlert('GAS URL이 등록되지 않아 샘플 데이터 모드로 동작합니다.', 'info', true);
         tasks = [...sampleTasks];
         renderTasks();
         return;
@@ -440,7 +449,7 @@
         }
       } catch (err) {
         console.warn('GAS Fetch failed, using fallback:', err);
-        showAlert(`GAS 연결 실패: 웹앱 액세스 권한(모든 사용자) 및 시트 탭 이름(Tasks)을 확인해 주세요.`, 'error');
+        showAlert(`GAS 연결 실패: 웹앱 액세스 권한(모든 사용자) 및 시트 탭 이름(Tasks)을 확인해 주세요.`, 'error', true);
         tasks = [...sampleTasks];
         renderTasks();
       }
