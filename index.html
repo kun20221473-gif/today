@@ -362,19 +362,26 @@
 
       try {
         showAlert('구글 시트에서 할 일을 불러오는 중...', 'info');
-        const res = await fetch(`${gasWebUrl}?action=getTasks`);
+        // Handle potential Google Redirects
+        const fetchUrl = `${gasWebUrl}?action=getTasks`;
+        const res = await fetch(fetchUrl, { redirect: 'follow' });
+        
+        if (!res.ok) {
+          throw new Error(`HTTP Error Status: ${res.status}`);
+        }
+
         const json = await res.json();
         
         if (json.status === 'success' && Array.isArray(json.data)) {
           tasks = json.data;
           renderTasks();
-          showAlert('최신 목록을 불러왔습니다.', 'success');
+          showAlert('구글 시트의 최신 목록을 불러왔습니다.', 'success');
         } else {
-          throw new Error('응답 형식 오휴');
+          throw new Error('JSON 응답 형식 오류: ' + JSON.stringify(json));
         }
       } catch (err) {
         console.warn('GAS Fetch failed, using fallback:', err);
-        showAlert('GAS 연결 실패. 샘플 데이터 모드로 전환됩니다.', 'error');
+        showAlert(`GAS 연결 실패: 웹앱 액세스 권한(모든 사용자) 및 시트 탭 이름(Tasks)을 확인해 주세요.`, 'error');
         tasks = [...sampleTasks];
         renderTasks();
       }
