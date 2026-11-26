@@ -106,9 +106,10 @@
         <div class="flex gap-2 mb-3">
           <select id="filterCategory" onchange="renderTasks()" class="bg-slate-50 border border-slate-200 rounded-lg text-xs p-2 text-slate-600 focus:outline-none focus:border-blue-500 flex-1">
             <option value="ALL">모든 카테고리</option>
-            <option value="업무">업무</option>
+            <option value="과제">과제</option>
+            <option value="공부">공부</option>
+            <option value="시험 준비">시험 준비</option>
             <option value="개인">개인</option>
-            <option value="기획 회의">기획 회의</option>
             <option value="기타">기타</option>
           </select>
           <select id="filterStatus" onchange="renderTasks()" class="bg-slate-50 border border-slate-200 rounded-lg text-xs p-2 text-slate-600 focus:outline-none focus:border-blue-500 flex-1">
@@ -135,7 +136,7 @@
         <form id="addTaskForm" onsubmit="handleAddTask(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">할 일 제목 (Title) <span class="text-red-500">*</span></label>
-            <input type="text" id="taskTitle" required placeholder="예: 분기 보고서 작성하기" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+            <input type="text" id="taskTitle" required placeholder="예: 컴퓨터구조 레포트 제출" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
           </div>
 
           <div>
@@ -146,9 +147,10 @@
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">카테고리 (Category)</label>
             <select id="taskCategory" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
-              <option value="업무">업무</option>
+              <option value="과제">과제</option>
+              <option value="공부">공부</option>
+              <option value="시험 준비">시험 준비</option>
               <option value="개인">개인</option>
-              <option value="기획 회의">기획 회의</option>
               <option value="기타">기타</option>
             </select>
           </div>
@@ -256,12 +258,12 @@
     let gasWebUrl = localStorage.getItem('gasWebUrl') || '';
     let geminiApiKey = localStorage.getItem('geminiApiKey') || '';
 
-    // Sample Fallback Data (Wireframe compliant)
+    // Sample Fallback Data (Student Categories)
     const sampleTasks = [
-      { id: '1', title: '기획 회의', dueDate: getFormattedDate(0, '15:00'), category: '업무', status: '예정', estimatedTime: '1시간' },
-      { id: '2', title: '보고서 작성', dueDate: getFormattedDate(2, '10:00'), category: '업무', status: '진행중', estimatedTime: '2시간' },
-      { id: '3', title: '팀원들과 점심 식사', dueDate: getFormattedDate(5, '12:30'), category: '개인', status: '예정', estimatedTime: '1시간' },
-      { id: '4', title: '운동 예약', dueDate: getFormattedDate(7, '18:00'), category: '기타', status: '예정', estimatedTime: '1시간' }
+      { id: '1', title: '알고리즘 과제 제출', dueDate: getFormattedDate(0, '23:59'), category: '과제', status: '예정', estimatedTime: '2시간' },
+      { id: '2', title: '운영체제 중간고사 공부', dueDate: getFormattedDate(2, '10:00'), category: '시험 준비', status: '진행중', estimatedTime: '3시간' },
+      { id: '3', title: '토익 단어 암기', dueDate: getFormattedDate(5, '18:00'), category: '공부', status: '예정', estimatedTime: '1시간' },
+      { id: '4', title: '동아리 신입부원 환영회', dueDate: getFormattedDate(7, '19:00'), category: '개인', status: '예정', estimatedTime: '2시간' }
     ];
 
     // Helper for sample date calculation
@@ -323,14 +325,31 @@
       document.getElementById('statusAlert').classList.add('hidden');
     }
 
+    // Parse Due Date Safely
+    function parseDueDate(raw) {
+      if (!raw) return null;
+      let str = String(raw).trim();
+
+      // "2026-11-30 9:00" -> "2026-11-30T09:00" 형태로 정규화
+      const match = str.match(/^(\d{4}-\d{1,2}-\d{1,2})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (match) {
+        const [, datePart, hh, mm, ss = "00"] = match;
+        const [y, m, d] = datePart.split("-").map(v => v.padStart(2, "0"));
+        str = `${y}-${m}-${d}T${hh.padStart(2, "0")}:${mm}:${ss}`;
+      }
+
+      const parsed = new Date(str);
+      return isNaN(parsed.getTime()) ? null : parsed;
+    }
+
     // D-Day & Urgency Logic
     function calculateDDay(dueDateStr) {
-      if (!dueDateStr) return { text: 'D-?', days: 99, colorClass: 'bg-slate-200 text-slate-700 border-slate-300' };
+      const due = parseDueDate(dueDateStr);
+      if (!due) return { text: 'D-?', days: 99, colorClass: 'bg-slate-200 text-slate-700 border-slate-300' };
       
       const now = new Date();
       now.setHours(0,0,0,0);
       
-      const due = new Date(dueDateStr.replace(' ', 'T'));
       const dueDayOnly = new Date(due);
       dueDayOnly.setHours(0,0,0,0);
 
@@ -415,7 +434,10 @@
 
       filtered.forEach(task => {
         const dDayInfo = calculateDDay(task.dueDate);
-        const timeStr = task.dueDate ? task.dueDate.split(' ')[1] || task.dueDate.split('T')[1]?.slice(0,5) || '' : '';
+        const parsedDate = parseDueDate(task.dueDate);
+        const timeStr = parsedDate 
+          ? parsedDate.toTimeString().slice(0, 5) 
+          : (task.dueDate ? task.dueDate.split(' ')[1] || task.dueDate.split('T')[1]?.slice(0,5) || '' : '');
 
         const card = document.createElement('div');
         card.className = `bg-white rounded-xl p-4 shadow-sm border border-slate-200 transition hover:shadow-md ${dDayInfo.border || ''} space-y-2 relative`;
@@ -652,7 +674,7 @@ ${JSON.stringify(activeTasks, null, 2)}
               <span><i class="fa-regular fa-clock text-indigo-500 mr-1"></i>소요: ${escapeHtml(item.allocatedTime || '1시간')}</span>
               <span class="text-amber-500 font-bold">중요도 ${stars}</span>
             </div>
-            <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[11px] font-semibold">${escapeHtml(origTask.category || '업무')}</span>
+            <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[11px] font-semibold">${escapeHtml(origTask.category || '기타')}</span>
           </div>
 
           <p class="text-xs text-indigo-900 bg-white/80 p-2 rounded-lg border border-indigo-100 mt-1">
