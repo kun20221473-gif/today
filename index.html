@@ -82,70 +82,95 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full">
     <!-- Status Toast / Alert -->
     <div id="statusAlert" class="hidden mb-4 p-4 rounded-xl text-sm flex items-center justify-between shadow-sm transition-all">
       <span id="statusAlertText"></span>
       <button onclick="hideStatusAlert()" class="text-slate-500 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
-    <!-- 3-Column Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- LEFT SECTION: Task List (Google Sheets) -->
-      <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col h-[calc(100vh-130px)] min-h-[600px]">
-        <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-blue-600"></i>
-            <h2 class="font-bold text-lg text-slate-900">1. 나의 할 일 목록</h2>
+    <!-- Main Section: Single Column Clean Layout -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 flex flex-col min-h-[650px]">
+      <div class="flex flex-wrap justify-between items-center pb-4 border-b border-slate-100 gap-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+            <i class="fa-solid fa-list-check text-xl"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-xl text-slate-900">나의 할 일 목록</h2>
+            <p class="text-xs text-slate-400">등록된 전체 일정을 관리하고 AI 추천을 받아보세요.</p>
           </div>
           <span id="taskCountBadge" class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-full font-semibold">0개</span>
         </div>
 
-        <!-- Filter & Sort -->
-        <div class="flex gap-2 mb-3">
-          <select id="filterCategory" onchange="renderTasks()" class="bg-slate-50 border border-slate-200 rounded-lg text-xs p-2 text-slate-600 focus:outline-none focus:border-blue-500 flex-1">
-            <option value="ALL">모든 카테고리</option>
+        <!-- Popup Action Buttons -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAddTaskModal()" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm shadow-blue-200">
+            <i class="fa-solid fa-plus"></i>
+            <span>신규 할 일 입력</span>
+          </button>
+          <button onclick="toggleAiModal()" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-sm">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>✨ AI 우선순위 추천</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="flex flex-wrap gap-3 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+        <div class="flex items-center gap-2 flex-1 min-w-[160px]">
+          <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">카테고리:</span>
+          <select id="filterCategory" onchange="renderTasks()" class="bg-white border border-slate-200 rounded-lg text-xs p-2 text-slate-700 focus:outline-none focus:border-blue-500 w-full">
+            <option value="ALL">전체 카테고리</option>
             <option value="과제">과제</option>
             <option value="공부">공부</option>
             <option value="시험 준비">시험 준비</option>
             <option value="개인">개인</option>
             <option value="기타">기타</option>
           </select>
-          <select id="filterStatus" onchange="renderTasks()" class="bg-slate-50 border border-slate-200 rounded-lg text-xs p-2 text-slate-600 focus:outline-none focus:border-blue-500 flex-1">
-            <option value="ALL">모든 상태</option>
+        </div>
+        <div class="flex items-center gap-2 flex-1 min-w-[160px]">
+          <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">진행상태:</span>
+          <select id="filterStatus" onchange="renderTasks()" class="bg-white border border-slate-200 rounded-lg text-xs p-2 text-slate-700 focus:outline-none focus:border-blue-500 w-full">
+            <option value="ALL">전체 상태</option>
             <option value="예정">예정</option>
             <option value="진행중">진행중</option>
             <option value="완료">완료</option>
           </select>
         </div>
+      </div>
 
-        <!-- Task List Container -->
-        <div id="taskList" class="flex-1 overflow-y-auto space-y-3 pr-1">
-          <!-- Dynamically populated cards -->
+      <!-- Task List Container -->
+      <div id="taskList" class="flex-1 overflow-y-auto space-y-3 pr-1">
+        <!-- Dynamically populated cards -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: 신규 할 일 입력 팝업 -->
+  <div id="addTaskModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 border border-slate-100">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-square-plus text-blue-600"></i> 신규 할 일 입력
+        </h3>
+        <button onclick="toggleAddTaskModal()" class="text-slate-400 hover:text-slate-600 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form id="addTaskForm" onsubmit="handleAddTask(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">할 일 제목 (Title) <span class="text-red-500">*</span></label>
+          <input type="text" id="taskTitle" required placeholder="예: 컴퓨터구조 레포트 제출" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
         </div>
-      </section>
 
-      <!-- MIDDLE SECTION: Task Input -->
-      <section class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
-        <div class="flex items-center gap-2 pb-3 border-b border-slate-100 mb-4">
-          <i class="fa-solid fa-square-plus text-blue-600"></i>
-          <h2 class="font-bold text-lg text-slate-900">2. 신규 할 일 입력</h2>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">마감일 & 시간 (Due Date & Time) <span class="text-red-500">*</span></label>
+          <input type="datetime-local" id="taskDueDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
         </div>
 
-        <form id="addTaskForm" onsubmit="handleAddTask(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">할 일 제목 (Title) <span class="text-red-500">*</span></label>
-            <input type="text" id="taskTitle" required placeholder="예: 컴퓨터구조 레포트 제출" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">마감일 & 시간 (Due Date & Time) <span class="text-red-500">*</span></label>
-            <input type="datetime-local" id="taskDueDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">카테고리 (Category)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">카테고리</label>
             <select id="taskCategory" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
               <option value="과제">과제</option>
               <option value="공부">공부</option>
@@ -156,69 +181,74 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">진행 상태 (Status)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">진행 상태</label>
             <select id="taskStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
               <option value="예정">예정</option>
               <option value="진행중">진행중</option>
               <option value="완료">완료</option>
             </select>
           </div>
+        </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">예상 소요 시간 (선택)</label>
-            <input type="text" id="taskEstimatedTime" placeholder="예: 1시간 30분" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">예상 소요 시간 (선택)</label>
+          <input type="text" id="taskEstimatedTime" placeholder="예: 1시간 30분" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+        </div>
 
-          <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm shadow-blue-200 mt-2">
+        <div class="flex justify-end gap-2 pt-2 border-t mt-4">
+          <button type="button" onclick="toggleAddTaskModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold transition">취소</button>
+          <button type="submit" id="submitBtn" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition shadow-sm flex items-center gap-1.5">
             <i class="fa-solid fa-plus"></i>
-            <span>+ 등록하기 (Register)</span>
+            <span>등록하기</span>
           </button>
-        </form>
-      </section>
-
-      <!-- RIGHT SECTION: Gemini AI Priorities -->
-      <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col h-[calc(100vh-130px)] min-h-[600px]">
-        <!-- AI Input Section -->
-        <div class="pb-4 border-b border-slate-100 mb-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i>
-              <h2 class="font-bold text-lg text-slate-900">3. Gemini AI 우선순위 추천</h2>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">오늘 가용 시간 (Available Time Today)</label>
-            <div class="flex gap-2">
-              <input type="text" id="availableTime" placeholder="예: 3시간 30분" value="4시간" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
-              <button onclick="runAiPriority()" id="aiBtn" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm whitespace-nowrap">
-                <i class="fa-solid fa-sparkles"></i>
-                <span>✨ AI 추천 실행</span>
-              </button>
-            </div>
-          </div>
         </div>
-
-        <!-- AI Output Section -->
-        <div class="flex-1 flex flex-col min-h-0">
-          <h3 class="font-bold text-slate-800 mb-3 flex items-center justify-between text-sm">
-            <span>4. 오늘의 최적 스케줄 확인</span>
-            <span id="aiStatusBadge" class="text-xs text-slate-400 font-normal">스케줄 분석 대기 중</span>
-          </h3>
-
-          <!-- AI Schedule Cards Container -->
-          <div id="aiScheduleList" class="flex-1 overflow-y-auto space-y-3 pr-1">
-            <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 p-6 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-              <i class="fa-solid fa-robot text-4xl mb-3 text-slate-300"></i>
-              <p class="text-sm font-medium">‘✨ AI 추천 실행’ 버튼을 누르면<br>오늘의 최적 스케줄이 생성됩니다.</p>
-              <p class="text-xs text-slate-400 mt-1">D-Day 긴급도와 마감 시간을 AI가 통합 분석합니다.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      </form>
     </div>
-  </main>
+  </div>
+
+  <!-- MODAL 2: Gemini AI 우선순위 추천 팝업 -->
+  <div id="aiModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-4 border border-slate-100 flex flex-col max-h-[90vh]">
+      <div class="flex justify-between items-center border-b pb-3 shrink-0">
+        <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i> Gemini AI 우선순위 추천
+        </h3>
+        <button onclick="toggleAiModal()" class="text-slate-400 hover:text-slate-600 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <!-- AI Controls -->
+      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70 shrink-0 space-y-2">
+        <label class="block text-xs font-semibold text-slate-600">오늘 가용 시간 (Available Time Today)</label>
+        <div class="flex gap-2">
+          <input type="text" id="availableTime" placeholder="예: 3시간 30분" value="4시간" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+          <button onclick="runAiPriority()" id="aiBtn" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow-sm whitespace-nowrap">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>✨ AI 분석 실행</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Results Container -->
+      <div class="flex-1 overflow-hidden flex flex-col min-h-[300px]">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="font-bold text-slate-800 text-sm">오늘의 추천 스케줄</h4>
+          <span id="aiStatusBadge" class="text-xs text-slate-400 font-normal">분석 대기 중</span>
+        </div>
+
+        <div id="aiScheduleList" class="flex-1 overflow-y-auto space-y-3 pr-1">
+          <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 p-6 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
+            <i class="fa-solid fa-robot text-4xl mb-3 text-slate-300"></i>
+            <p class="text-sm font-medium">‘✨ AI 분석 실행’ 버튼을 누르면<br>오늘의 최적 스케줄이 계산됩니다.</p>
+            <p class="text-xs text-slate-400 mt-1">D-Day 긴급도와 마감 시간을 AI가 통합 분석합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t shrink-0">
+        <button onclick="toggleAiModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold transition">닫기</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Settings (GAS Web App & Gemini API Key) -->
   <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
@@ -292,6 +322,16 @@
     // Modal Handlers
     function toggleSettingsModal() {
       const modal = document.getElementById('settingsModal');
+      modal.classList.toggle('hidden');
+    }
+
+    function toggleAddTaskModal() {
+      const modal = document.getElementById('addTaskModal');
+      modal.classList.toggle('hidden');
+    }
+
+    function toggleAiModal() {
+      const modal = document.getElementById('aiModal');
       modal.classList.toggle('hidden');
     }
 
@@ -406,7 +446,7 @@
       }
     }
 
-    // Render Tasks on Left Column
+    // Render Tasks on Main Container
     function renderTasks() {
       const container = document.getElementById('taskList');
       const categoryFilter = document.getElementById('filterCategory').value;
@@ -424,9 +464,10 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-12 text-slate-400">
-            <i class="fa-solid fa-inbox text-3xl mb-2"></i>
-            <p class="text-sm">등록된 할 일이 없습니다.</p>
+          <div class="text-center py-16 text-slate-400">
+            <i class="fa-solid fa-inbox text-4xl mb-3 text-slate-300"></i>
+            <p class="text-base font-medium">등록된 할 일이 없습니다.</p>
+            <p class="text-xs text-slate-400 mt-1">상단의 '+ 신규 할 일 입력' 버튼을 통해 새로 추가해 보세요.</p>
           </div>
         `;
         return;
@@ -435,26 +476,28 @@
       filtered.forEach(task => {
         const dDayInfo = calculateDDay(task.dueDate);
         const parsedDate = parseDueDate(task.dueDate);
-        const timeStr = parsedDate 
-          ? parsedDate.toTimeString().slice(0, 5) 
-          : (task.dueDate ? task.dueDate.split(' ')[1] || task.dueDate.split('T')[1]?.slice(0,5) || '' : '');
+        const dateDisplayStr = parsedDate 
+          ? `${parsedDate.getFullYear()}-${String(parsedDate.getMonth()+1).padStart(2,'0')}-${String(parsedDate.getDate()).padStart(2,'0')} ${String(parsedDate.getHours()).padStart(2,'0')}:${String(parsedDate.getMinutes()).padStart(2,'0')}` 
+          : (task.dueDate || '일시 미지정');
 
         const card = document.createElement('div');
-        card.className = `bg-white rounded-xl p-4 shadow-sm border border-slate-200 transition hover:shadow-md ${dDayInfo.border || ''} space-y-2 relative`;
+        card.className = `bg-white rounded-xl p-4 shadow-sm border border-slate-200/80 transition hover:shadow-md ${dDayInfo.border || ''} flex flex-col md:flex-row md:items-center justify-between gap-3`;
         
         card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <h3 class="font-bold text-slate-900 text-sm leading-snug flex-1">${escapeHtml(task.title)}</h3>
-            <span class="text-xs px-2 py-0.5 rounded-md border ${dDayInfo.colorClass}">${dDayInfo.text}</span>
+          <div class="flex-1 space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs px-2 py-0.5 rounded-md border ${dDayInfo.colorClass}">${dDayInfo.text}</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded font-medium">${escapeHtml(task.category || '기타')}</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(task.title)}</h3>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-slate-500 pt-0.5">
+              <span><i class="fa-regular fa-clock text-slate-400 mr-1"></i>마감: ${dateDisplayStr}</span>
+              ${task.estimatedTime ? `<span><i class="fa-solid fa-hourglass-half text-slate-400 mr-1"></i>소요: ${escapeHtml(task.estimatedTime)}</span>` : ''}
+            </div>
           </div>
 
-          <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
-            <div class="flex items-center gap-3">
-              <span><i class="fa-regular fa-clock text-slate-400 mr-1"></i>${timeStr || '시간 미지정'}</span>
-              <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${escapeHtml(task.category || '기타')}</span>
-            </div>
-            
-            <select onchange="updateTaskStatus('${task.id}', this.value)" class="bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-blue-500">
+          <div class="flex items-center justify-between md:justify-end gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
+            <select onchange="updateTaskStatus('${task.id}', this.value)" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-blue-500">
               <option value="예정" ${task.status === '예정' ? 'selected' : ''}>예정</option>
               <option value="진행중" ${task.status === '진행중' ? 'selected' : ''}>진행중</option>
               <option value="완료" ${task.status === '완료' ? 'selected' : ''}>완료</option>
@@ -496,6 +539,9 @@
       renderTasks();
       document.getElementById('addTaskForm').reset();
       
+      // Close Modal
+      toggleAddTaskModal();
+      
       // Reset datetime default
       const now = new Date();
       now.setHours(18, 0, 0, 0);
@@ -525,7 +571,7 @@
       } finally {
         const btn = document.getElementById('submitBtn');
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-plus"></i> <span>+ 등록하기 (Register)</span>`;
+        btn.innerHTML = `<i class="fa-solid fa-plus"></i> <span>등록하기</span>`;
       }
     }
 
