@@ -320,48 +320,73 @@
       </div>
 
       <div class="flex-1 overflow-y-auto space-y-4 text-xs text-slate-600 leading-relaxed pr-2">
-        <p class="font-semibold text-slate-800">본 개인정보처리방침은 '오늘뭐해 (AI Task Manager)' 서비스(이하 '서비스')가 제공하는 Google OAuth 로그인, Google Sheets 동기화 및 Gemini AI 기능과 관련하여 사용자의 개인정보를 어떻게 수집, 이용, 보관하는지 안내합니다.</p>
+        <p class="font-semibold text-slate-800">본 개인정보처리방침은 '오늘뭐해 (AI Task Manager)' 서비스(이하 '서비스')가 제공하는 Google OAuth 로그인, Google Sheets 동기화 및 Gemini AI 기능과 관련하여 사용자의 개인정보를 어떻게 수집, 이용, 보관 및 보호하는지 안내합니다.</p>
         
         <div>
-          <h4 class="font-bold text-slate-900 mb-1 text-sm">1. 수집하는 개인정보 항목</h4>
-          <p>서비스는 Google OAuth 2.0 인증 및 서비스 기능 제공을 위해 최소한의 정보를 다룹니다.</p>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">1. 수집하는 개인정보 항목 및 수집 방법</h4>
+          <p>서비스는 사용자 인증 및 본연의 서비스 기능 제공을 위해 최소한의 정보만을 수집합니다.</p>
           <ul class="list-disc list-inside ml-2 mt-1 space-y-0.5">
-            <li><strong>Google 계정 정보:</strong> 사용자 식별자(ID), 이메일 주소, 기본 프로필 정보 (Google 로그인 연동 시)</li>
-            <li><strong>할 일 관리 데이터:</strong> 사용자가 입력한 할 일 제목, 마감일/시간, 카테고리, 진행 상태, 예상 소요 시간</li>
+            <li><strong>Google 계정 정보 (Google OAuth 2.0):</strong> 사용자 식별자(ID), 이메일 주소, 프로필 정보(이름, 프로필 사진)</li>
+            <li><strong>할 일 관리 및 스케줄 데이터:</strong> 사용자가 직접 입력한 할 일 제목, 마감일/시간, 카테고리, 진행 상태, 예상 소요 시간</li>
+            <li><strong>자동 수집 정보:</strong> 서비스 이용 과정에서 생성되는 로컬 저장소 데이터(<code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700">localStorage</code>), 접속 로그, 쿠키(Cookie)</li>
           </ul>
         </div>
 
         <div>
           <h4 class="font-bold text-slate-900 mb-1 text-sm">2. 개인정보의 수집 및 이용 목적</h4>
           <ul class="list-disc list-inside ml-2 space-y-0.5">
-            <li>사용자 인증 및 OAuth 2.0 기반 서비스 식별</li>
-            <li>사용자 개인 Google Drive 내 스프레드시트('오늘뭐해_TaskManager')와의 할 일 데이터 실시간 동기화</li>
-            <li>사용자 요청 시 Gemini AI API를 활용한 맞춤형 할 일 우선순위 추천 스케줄 생성</li>
+            <li>사용자 인증 및 OAuth 2.0 기반 계정 관리 및 식별</li>
+            <li>사용자의 개인 Google Drive 내 전용 저장소(<code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700">오늘뭐해_TaskManager</code> Google Sheets)와 데이터 실시간 동기화</li>
+            <li>사용자 요청 시 Gemini AI API를 활용한 맞춤형 할 일 우선순위 분석 및 스케줄링 추천</li>
+          </ul>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-100 p-3 rounded-xl space-y-1">
+          <h4 class="font-bold text-blue-900 text-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-blue-600"></i> 3. Google 사용자 데이터에 대한 규정 준수 (Limited Use Policy)
+          </h4>
+          <p class="text-blue-800 leading-normal">본 서비스는 <strong>Google API 서비스 사용자 데이터 정책(Google API Services User Data Policy)</strong> 및 <strong>제한적 사용 요건(Limited Use Requirements)</strong>을 엄격히 준수합니다.</p>
+          <ul class="list-disc list-inside ml-2 space-y-0.5 text-blue-800">
+            <li><strong>데이터 제한적 사용:</strong> Google API를 통해 수집된 데이터는 사용자에게 안내된 서비스 기능(할 일 동기화 및 AI 스케줄 추천) 제공 목적으로만 사용됩니다.</li>
+            <li><strong>AI 모델 학습 금지:</strong> Google API를 통해 획득한 개인정보 및 데이터는 인공지능(AI)이나 머신러닝(ML) 모델의 개발, 학습, 개선을 위한 데이터로 활용되거나 타사에 제공되지 않습니다.</li>
+            <li><strong>데이터 판매 및 전송 금지:</strong> 수집된 사용자 데이터는 어떠한 경우에도 매매, 대여, 서비스 외 목적으로 공유되지 않습니다.</li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-bold text-slate-900 mb-1 text-sm">3. 데이터의 보관 및 처리 방식</h4>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">4. 데이터 저장 및 처리 방식</h4>
           <ul class="list-disc list-inside ml-2 space-y-0.5">
-            <li><strong>Google Sheets 저장:</strong> 로그인 연동 시 사용자의 개인 Google 계정 저장소에 직접 시트를 생성 및 업데이트합니다. 데이터는 별도의 외부 서비스 서버에 전달되어 보관되지 않습니다.</li>
-            <li><strong>로컬 브라우저 저장:</strong> 비로그인 또는 연동 설정 정보는 사용자의 웹 브라우저(`localStorage`)에만 안전하게 저장됩니다.</li>
-            <li><strong>Gemini AI 처리:</strong> AI 분석 기능 사용 시 선택된 할 일 정보와 가용 시간이 AI 분석용 API 요청 파라미터로 전송되며, 응답 생성 목적으로만 임시 처리됩니다.</li>
+            <li><strong>Google Sheets 저장:</strong> 할 일 데이터는 별도의 외부 백엔드 데이터베이스에 보관되지 않으며, 로그인한 사용자의 개인 Google Drive 내 시트에 직접 생성 및 저장됩니다.</li>
+            <li><strong>로컬 저장소 (<code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700">localStorage</code>):</strong> 로그인 인증 토큰, UI 설정값 정보는 사용자 개인이 사용하는 웹 브라우저 로컬 저장소에 안전하게 임시 보관됩니다.</li>
+            <li><strong>Gemini AI API 처리:</strong> AI 분석 기능 사용 시, 선택한 할 일 정보는 AI 요청을 위해 암호화된 통신(HTTPS)으로 전송되며, 응답 생성 직후 메모리에서 즉시 소멸됩니다.</li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-bold text-slate-900 mb-1 text-sm">4. 개인정보의 보유 및 파기</h4>
-          <p>사용자는 언제든지 웹 브라우저 캐시 삭제 또는 Google 계정 설정에서 본 앱의 액세스 권한을 철회하여 저장된 연동 정보를 파기할 수 있으며, Google Drive 내 생성된 시트를 직접 삭제할 수 있습니다.</p>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">5. 개인정보의 보유 및 파기 절차</h4>
+          <ul class="list-disc list-inside ml-2 space-y-0.5">
+            <li><strong>계정 연동 해제:</strong> 사용자는 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Google 계정 보안 설정</a>에서 '오늘뭐해' 앱의 액세스 권한을 철회하여 언제든지 연동을 즉시 중단할 수 있습니다.</li>
+            <li><strong>데이터 파기:</strong> 브라우저 내 저장된 데이터는 '로그아웃' 버튼을 누르거나 웹 브라우저 캐시/쿠키 삭제 시 즉시 파기됩니다. Google Drive에 작성된 시트는 사용자가 직접 삭제할 수 있습니다.</li>
+          </ul>
         </div>
 
         <div>
-          <h4 class="font-bold text-slate-900 mb-1 text-sm">5. 제3자 제공 및 정보 공유</h4>
-          <p>본 서비스는 사용자의 개인정보를 타인 또는 타기업·기관에 매매, 대여, 공유하지 않습니다.</p>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">6. 개인정보의 제3자 제공 및 위탁</h4>
+          <p>서비스는 원칙적으로 사용자의 개인정보를 외부에 제공하지 않습니다. 단, 서비스의 정상적인 기능 제공을 위해 아래와 같은 글로벌 인프라 및 API 서비스를 활용합니다.</p>
+          <ul class="list-disc list-inside ml-2 mt-1 space-y-0.5">
+            <li><strong>Google LLC:</strong> OAuth 로그인 인증, Google Drive 시트 동기화, Gemini AI API 파라미터 처리</li>
+          </ul>
         </div>
 
-        <div>
-          <h4 class="font-bold text-slate-900 mb-1 text-sm">6. 개인정보 관련 문의처</h4>
-          <p>개인정보 보호 관련 문의 및 의견은 개발자 이메일(<span class="font-semibold text-slate-800">kun20221473@gmail.com</span>)을 통해 문의해 주시기 바랍니다.</p>
+        <div class="pt-2 border-t border-slate-100">
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">7. 개인정보 보호책임자 및 문의처</h4>
+          <p>서비스 이용 중 발생하는 개인정보 관련 문의 및 권한 철회 요청은 아래로 연락해 주시기 바랍니다.</p>
+          <ul class="list-none ml-1 mt-1 space-y-0.5 text-slate-700">
+            <li>• <strong>서비스명:</strong> 오늘뭐해 (AI Task Manager)</li>
+            <li>• <strong>개인정보 보호책임자:</strong> 이성빈</li>
+            <li>• <strong>문의 이메일:</strong> <a href="mailto:kun20221473@gmail.com" class="text-blue-600 font-semibold underline">kun20221473@gmail.com</a></li>
+            <li>• <strong>시행 일자:</strong> 2026년 12월 4일</li>
+          </ul>
         </div>
       </div>
 
