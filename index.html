@@ -89,29 +89,9 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full">
-    <!-- APP PURPOSE & GOOGLE POLICY BANNER (Google OAuth 검수 대응용 추가) -->
-    <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 mb-6 shadow-md border border-slate-700">
-      <div class="max-w-3xl space-y-2">
-        <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-xs font-medium border border-blue-400/30">
-          <i class="fa-solid fa-circle-info"></i> 서비스 안내 및 이용 목적
-        </div>
-        <h2 class="text-xl font-bold tracking-tight text-white">
-          오늘뭐해 (AI Task Manager)
-        </h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          '오늘뭐해'는 사용자의 일정을 효율적으로 관리하고, <strong>Gemini AI</strong>를 활용하여 가용 시간 맞춤형 최적 할 일 우선순위를 추천해 드리는 <strong>개인 생산성 스케줄링 서비스</strong>입니다.
-        </p>
-        <div class="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 border-t border-slate-700/60 mt-3">
-          <span><i class="fa-solid fa-shield-halved text-green-400 mr-1"></i> Google OAuth 기반 안전 연동</span>
-          <span><i class="fa-solid fa-lock text-blue-400 mr-1"></i> 개인 Google Drive 시트 실시간 동기화</span>
-          <span><i class="fa-solid fa-ban text-red-400 mr-1"></i> AI NCII 및 부적절한 이미지 생성 금지 준수</span>
-        </div>
-      </div>
-    </div>
-
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-5">
     <!-- Status Toast / Alert -->
-    <div id="statusAlert" class="hidden mb-4 p-4 rounded-xl text-sm flex items-center justify-between shadow-sm transition-all">
+    <div id="statusAlert" class="hidden p-4 rounded-xl text-sm flex items-center justify-between shadow-sm transition-all">
       <span id="statusAlertText"></span>
       <button onclick="hideStatusAlert()" class="text-slate-500 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -170,6 +150,25 @@
       <!-- Task List Container -->
       <div id="taskList" class="flex-1 overflow-y-auto space-y-3 pr-1">
         <!-- Dynamically populated cards -->
+      </div>
+    </section>
+
+    <!-- COMPACT APP PURPOSE & GOOGLE POLICY INFO (할 일 목록 하단 배치) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 text-xs text-slate-600">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+          <i class="fa-solid fa-circle-info text-blue-600"></i>
+          <span>서비스 안내 및 이용 목적</span>
+        </div>
+        <span class="text-[11px] text-slate-400">개인 생산성 할 일·스케줄 관리 도구</span>
+      </div>
+      <p class="mt-2 leading-relaxed text-slate-600">
+        <strong>오늘뭐해 (AI Task Manager)</strong>는 사용자가 등록한 할 일과 마감일을 관리하고, 가용 시간에 맞춰 <strong>Gemini AI</strong>가 최적의 우선순위 스케줄을 추천해 주는 개인 생산성 관리 서비스입니다.
+      </p>
+      <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
+        <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>Google OAuth 기반 인증</span>
+        <span><i class="fa-solid fa-table text-blue-600 mr-1"></i>개인 Google Drive 시트 동기화</span>
+        <span><i class="fa-solid fa-ban text-rose-500 mr-1"></i>AI NCII 및 부적절한 콘텐츠 생성 금지 준수</span>
       </div>
     </section>
   </main>
