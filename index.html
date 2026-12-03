@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="google5083cdedaec7fb1a" />
   <title>오늘뭐해 - AI Task Manager</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -576,7 +577,7 @@
     }
 
     /**
-     * 날짜 파싱 방어 코드
+- 날짜 파싱 방어 코드
      */
     function parseDueDate(raw) {
       if (!raw) return null;
@@ -592,8 +593,8 @@
     }
 
     /**
-     * D-Day 계산 및 스타일 생성 함수 (수정 반영)
-     * - status: 카드 상태 ('예정', '진행중', '완료')
+- D-Day 계산 및 스타일 생성 함수 (수정 반영)
+- - status: 카드 상태 ('예정', '진행중', '완료')
      */
     function calculateDDay(dueDateStr, status) {
       const due = parseDueDate(dueDateStr);
@@ -660,7 +661,7 @@
     }
 
     /**
-     * 마감일순 정렬 함수
+- 마감일순 정렬 함수
      */
     function sortTasksByDueDate(items) {
       return [...items].sort((a, b) => {
