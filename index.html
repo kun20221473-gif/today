@@ -154,6 +154,16 @@
     </section>
   </main>
 
+  <!-- Footer with Privacy Policy Link -->
+  <footer class="bg-slate-900 text-slate-400 py-4 px-4 text-center text-xs mt-auto border-t border-slate-800">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 오늘뭐해 AI Task Manager. All rights reserved.</p>
+      <button onclick="togglePrivacyModal()" class="text-slate-300 hover:text-white underline transition">
+        개인정보처리방침 (Privacy Policy)
+      </button>
+    </div>
+  </footer>
+
   <!-- MODAL 1: 할 일 입력/수정 팝업 -->
   <div id="addTaskModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 border border-slate-100">
@@ -295,6 +305,68 @@
       <div class="flex justify-end gap-2 pt-2 border-t">
         <button onclick="toggleSettingsModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold">취소</button>
         <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 개인정보처리방침 (Privacy Policy) -->
+  <div id="privacyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-6 space-y-4 border border-slate-100 flex flex-col max-h-[85vh]">
+      <div class="flex justify-between items-center border-b pb-3 shrink-0">
+        <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-blue-600"></i> 개인정보처리방침 (Privacy Policy)
+        </h3>
+        <button onclick="togglePrivacyModal()" class="text-slate-400 hover:text-slate-600 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-4 text-xs text-slate-600 leading-relaxed pr-2">
+        <p class="font-semibold text-slate-800">본 개인정보처리방침은 '오늘뭐해 (AI Task Manager)' 서비스(이하 '서비스')가 제공하는 Google OAuth 로그인, Google Sheets 동기화 및 Gemini AI 기능과 관련하여 사용자의 개인정보를 어떻게 수집, 이용, 보관하는지 안내합니다.</p>
+        
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">1. 수집하는 개인정보 항목</h4>
+          <p>서비스는 Google OAuth 2.0 인증 및 서비스 기능 제공을 위해 최소한의 정보를 다룹니다.</p>
+          <ul class="list-disc list-inside ml-2 mt-1 space-y-0.5">
+            <li><strong>Google 계정 정보:</strong> 사용자 식별자(ID), 이메일 주소, 기본 프로필 정보 (Google 로그인 연동 시)</li>
+            <li><strong>할 일 관리 데이터:</strong> 사용자가 입력한 할 일 제목, 마감일/시간, 카테고리, 진행 상태, 예상 소요 시간</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">2. 개인정보의 수집 및 이용 목적</h4>
+          <ul class="list-disc list-inside ml-2 space-y-0.5">
+            <li>사용자 인증 및 OAuth 2.0 기반 서비스 식별</li>
+            <li>사용자 개인 Google Drive 내 스프레드시트('오늘뭐해_TaskManager')와의 할 일 데이터 실시간 동기화</li>
+            <li>사용자 요청 시 Gemini AI API를 활용한 맞춤형 할 일 우선순위 추천 스케줄 생성</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">3. 데이터의 보관 및 처리 방식</h4>
+          <ul class="list-disc list-inside ml-2 space-y-0.5">
+            <li><strong>Google Sheets 저장:</strong> 로그인 연동 시 사용자의 개인 Google 계정 저장소에 직접 시트를 생성 및 업데이트합니다. 데이터는 별도의 외부 서비스 서버에 전달되어 보관되지 않습니다.</li>
+            <li><strong>로컬 브라우저 저장:</strong> 비로그인 또는 연동 설정 정보는 사용자의 웹 브라우저(`localStorage`)에만 안전하게 저장됩니다.</li>
+            <li><strong>Gemini AI 처리:</strong> AI 분석 기능 사용 시 선택된 할 일 정보와 가용 시간이 AI 분석용 API 요청 파라미터로 전송되며, 응답 생성 목적으로만 임시 처리됩니다.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">4. 개인정보의 보유 및 파기</h4>
+          <p>사용자는 언제든지 웹 브라우저 캐시 삭제 또는 Google 계정 설정에서 본 앱의 액세스 권한을 철회하여 저장된 연동 정보를 파기할 수 있으며, Google Drive 내 생성된 시트를 직접 삭제할 수 있습니다.</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">5. 제3자 제공 및 정보 공유</h4>
+          <p>본 서비스는 사용자의 개인정보를 타인 또는 타기업·기관에 매매, 대여, 공유하지 않습니다.</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">6. 개인정보 관련 문의처</h4>
+          <p>개인정보 보호 관련 문의 및 의견은 개발자 이메일(<span class="font-semibold text-slate-800">rhwp132456@gmail.com</span>)을 통해 문의해 주시기 바랍니다.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t shrink-0">
+        <button onclick="togglePrivacyModal()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition">확인 및 닫기</button>
       </div>
     </div>
   </div>
@@ -498,6 +570,10 @@
       document.getElementById('settingsModal').classList.toggle('hidden');
     }
 
+    function togglePrivacyModal() {
+      document.getElementById('privacyModal').classList.toggle('hidden');
+    }
+
     // 폼 모달 열기/닫기 (mode: 'create' | 'edit')
     function toggleAddTaskModal(mode = 'create', taskId = null) {
       const modal = document.getElementById('addTaskModal');
@@ -577,7 +653,7 @@
     }
 
     /**
-- 날짜 파싱 방어 코드
+     * 날짜 파싱 방어 코드
      */
     function parseDueDate(raw) {
       if (!raw) return null;
@@ -593,8 +669,8 @@
     }
 
     /**
-- D-Day 계산 및 스타일 생성 함수 (수정 반영)
-- - status: 카드 상태 ('예정', '진행중', '완료')
+     * D-Day 계산 및 스타일 생성 함수 (수정 반영)
+     * - status: 카드 상태 ('예정', '진행중', '완료')
      */
     function calculateDDay(dueDateStr, status) {
       const due = parseDueDate(dueDateStr);
@@ -661,7 +737,7 @@
     }
 
     /**
-- 마감일순 정렬 함수
+     * 마감일순 정렬 함수
      */
     function sortTasksByDueDate(items) {
       return [...items].sort((a, b) => {
@@ -1018,13 +1094,13 @@ ${JSON.stringify(activeTasks, null, 2)}`;
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-slate-700 text-white font-bold text-xs flex items-center justify-center">${idx + 1}</span>
-              <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(task.title)}</h4>
+            <div class="flex items-start gap-2">
+              <span class="w-6 h-6 rounded-full bg-slate-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <h4 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(task.title)}</h4>
             </div>
-            <span class="text-xs px-2 py-0.5 rounded-md border ${dDayInfo.colorClass}">${dDayInfo.text}</span>
+            <span class="text-xs px-2 py-0.5 rounded-md border shrink-0 ${dDayInfo.colorClass}">${dDayInfo.text}</span>
           </div>
-          <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
             <span>소요 예상: ${escapeHtml(task.estimatedTime || '1시간')}</span>
             <span class="text-amber-500 font-bold">중요도 ★★☆</span>
           </div>
